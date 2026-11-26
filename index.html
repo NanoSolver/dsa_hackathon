@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lost Words — Field Recovery</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <b>FIELDNOTES / LANGUAGE RECOVERY</b>
+      <small>EXPEDITION ARCHIVE · NO. 02</small>
+    </header>
+
+    <main>
+      <h1>The expedition’s<br>lost words.</h1>
+      <p>A damaged panel still has something to say. Trace its letters, recover the words, and follow every step back through the grid.</p>
+
+      <section>
+        <article>
+          <h2>Letter panel</h2>
+          <label for="grid">Grid rows</label>
+          <textarea id="grid" rows="4" aria-label="Grid rows"></textarea>
+
+          <div class="preset-row" aria-label="Example presets">
+            <button id="example" type="button">Classic example</button>
+            <button id="repeated" type="button">Repeated letters</button>
+            <button id="prefix" type="button">Shared prefixes</button>
+          </div>
+
+          <label for="dict">Dictionary</label>
+          <textarea id="dict" rows="4" aria-label="Dictionary words"></textarea>
+          <div class="action-row">
+            <button id="search" type="button">Search panel</button>
+            <button id="reset" type="button">Reset</button>
+          </div>
+        </article>
+
+        <article>
+          <h2>Signal matches <span id="count">—</span></h2>
+          <div id="board" class="board" aria-label="Letter grid; selected word path highlighted"></div>
+          <div id="summary" class="summary" aria-live="polite"></div>
+          <div id="results" aria-live="polite">Recovered words and routes will appear here.</div>
+        </article>
+      </section>
+
+      <aside>Words move horizontally or vertically. A cell can appear once per route. Trie prefix pruning skips paths that cannot form a dictionary word.</aside>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
